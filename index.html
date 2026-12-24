@@ -1,38 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>games</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #1a1c2c; color: #fff; font-family: 'Press Start 2P', monospace; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 2rem; }
-    h1 { color: #ff004d; font-size: 1.2rem; margin-bottom: 0.4rem; margin-top: 1rem; }
-    .sub { font-size: 0.5rem; color: #7e7e7e; margin-bottom: 2.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 220px)); gap: 1.5rem; justify-content: center; }
-    .cart { background: #111318; border: 2px solid #333; border-radius: 8px; padding: 1.5rem; text-align: left; transition: transform 0.15s, border-color 0.15s; }
-    .cart:hover { transform: translateY(-4px); border-color: #ff004d; }
-    .thumb { width: 100%; aspect-ratio: 1; background: #000; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1rem; }
-    .title { font-size: 0.6rem; margin-bottom: 0.4rem; }
-    .meta { font-size: 0.45rem; color: #7e7e7e; margin-bottom: 1rem; font-family: sans-serif; }
-    .play { display: block; text-align: center; text-decoration: none; padding: 0.5rem; border: 1.5px solid #ff004d; border-radius: 4px; color: #ff004d; font-size: 0.5rem; transition: background 0.15s, color 0.15s; }
-    .play:hover { background: #ff004d; color: #fff; }
-    footer { margin-top: 2.5rem; font-size: 0.4rem; color: #444; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICO-8 games by ToWXP</title>
+<meta name="description" content="Four PICO-8 games by ToWXP, playable in the browser.">
+<link rel="icon" type="image/png" href="img/bubble.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>🎮 GAMES</h1>
-  <p class="sub">by ToWXP</p>
 
-  <div class="grid">
-    <div class="cart">
-      <div class="thumb">👾</div>
-      <p class="title">DOOM</p>
-      <p class="meta">pico-8 · 2024</p>
-      <a href="doom.html" class="play">▶ PLAY</a>
+<div class="sky" aria-hidden="true">
+  <img class="wave" src="img/wave.png" alt="" style="left:6%;top:9%">
+  <img class="wave" src="img/wave.png" alt="" style="left:80%;top:16%">
+  <img class="wave" src="img/wave.png" alt="" style="left:3%;top:52%">
+  <img class="wave" src="img/wave.png" alt="" style="left:88%;top:60%">
+  <img class="bubble" src="img/bubble.png" alt="" style="left:4%;top:28%">
+  <img class="bubble small" src="img/bubble.png" alt="" style="left:11%;top:38%">
+  <img class="bubble" src="img/bubble.png" alt="" style="left:91%;top:34%">
+  <img class="bubble small" src="img/bubble.png" alt="" style="left:86%;top:46%">
+  <div class="seabed">
+    <img src="img/coral.png" alt="" style="left:5%">
+    <img src="img/cactus.png" alt="" style="left:90%">
+  </div>
+</div>
+
+<main class="player">
+
+  <section class="win deck" aria-label="Player">
+    <header class="bar"><h1>PICO-8 games by ToWXP</h1></header>
+
+    <div class="screen" id="screen">
+      <img id="still" src="img/balloon.png" width="512" height="512" alt="">
+      <button type="button" class="bigplay" id="bigplay" aria-label="Play">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h3v1h2v1h2v1h2v1h2v2h1v2h-1v2h-2v1h-2v1H8v1H6v1H3z"/></svg>
+      </button>
     </div>
 
-  <footer>made with pico-8</footer>
+    <div class="panel">
+      <div class="lcd">
+        <span class="time" id="time" role="timer" aria-label="Time played">00:00</span>
+        <span class="now" aria-live="polite"><b id="now-title">BBBattle</b><span id="now-state">Stopped</span></span>
+      </div>
+      <div class="transport">
+        <button type="button" id="prev" title="Previous game" aria-label="Previous game"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h2v10H2zM12 1h2v10h-2V10h-2V9H8V8H6V7H5V5h1V4h2V3h2V2h2z"/></svg></button>
+        <button type="button" id="play" title="Play" aria-label="Play"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h2v1h2v1h2v1h2v1h1v2h-1v1h-2v1H8v1H6v1H4z"/></svg></button>
+        <button type="button" id="stop" title="Stop" aria-label="Stop"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 2h8v8H4z"/></svg></button>
+        <button type="button" id="next" title="Next game" aria-label="Next game"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M12 1h2v10h-2zM2 1h2v1h2v1h2v1h2v1h1v2h-1v1H8v1H6v1H4v1H2z"/></svg></button>
+        <a id="eject" href="balloon.html" title="Open on its own page" aria-label="Open the game on its own page"><svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h1v1h1v1h1v1h1v1H3V5h1V4h1V3h1V2h1zM3 8h10v2H3z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="side">
+    <section class="win" aria-labelledby="list-title">
+      <header class="bar"><h2 id="list-title">Playlist</h2></header>
+      <ol class="list" id="list">
+        <li><a href="balloon.html" data-id="balloon"><img src="img/balloon.png" width="64" height="64" alt=""><span><b>1. BBBattle</b>Platformer</span></a></li>
+        <li><a href="castle.html" data-id="castle"><img src="img/castle.png" width="64" height="64" alt=""><span><b>2. Castle</b>Platformer</span></a></li>
+        <li><a href="paint.html" data-id="paint"><img src="img/paint.png" width="64" height="64" alt=""><span><b>3. Paint It</b>Platformer</span></a></li>
+        <li><a href="doom.html" data-id="doom"><img src="img/doom.png" width="64" height="64" alt=""><span><b>4. Super Sigma Doom Clone</b>First person shooter</span></a></li>
+      </ol>
+    </section>
+
+    <section class="win" aria-labelledby="info-title">
+      <header class="bar"><h2 id="info-title">Game info</h2></header>
+      <div class="info">
+        <p id="about"></p>
+        <dl id="keys"></dl>
+        <p id="credit" class="credit"></p>
+        <p class="escape">Esc: back to the player buttons</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/ToWXP/pico8-games">Source on GitHub</a>
+</footer>
+
+<script src="player.js"></script>
 </body>
 </html>

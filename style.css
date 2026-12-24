@@ -1,0 +1,399 @@
+@font-face {
+  font-family: Silkscreen;
+  src: url(fonts/silkscreen.woff2) format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --skin: #3a3f55;
+  --skin-light: #7d86a8;
+  --skin-dark: #171a28;
+  --gold: #c9b06a;
+  --lcd: #07130c;
+  --green: #00e436;
+  --green-dim: #0b9a35;
+  --ui: Tahoma, Verdana, 'DejaVu Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px 16px 0;
+  background: #29adff;
+  font: 13px/1.5 var(--ui);
+  color: #dfe4f5;
+}
+
+/* Background: sprites and ground tiles from the BBBattle cartridge, at 3x and 4x */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.sky img {
+  position: absolute;
+}
+
+.wave { width: 96px; }
+.bubble { width: 64px; }
+.bubble.small { width: 32px; }
+
+.seabed {
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: url(img/ground.png) 0 0 / 96px 96px repeat-x;
+  image-rendering: pixelated;
+}
+
+.seabed img {
+  bottom: 93px;
+  width: 64px;
+}
+
+/* Skin */
+
+.player {
+  display: flex;
+  gap: 4px;
+}
+
+.win {
+  padding: 5px;
+  background: linear-gradient(135deg, #565d7a, var(--skin) 35%, #262a3c);
+  border: 1px solid #05060c;
+  box-shadow: inset 1px 1px var(--skin-light), inset -1px -1px var(--skin-dark);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  margin-bottom: 5px;
+}
+
+.bar::before,
+.bar::after {
+  content: '';
+  flex: 1;
+  height: 7px;
+  border: solid var(--gold);
+  border-width: 2px 0;
+  box-shadow: 0 1px #05060c, inset 0 1px #05060c;
+}
+
+.bar h1,
+.bar h2 {
+  font: 12px/1 Silkscreen, var(--ui);
+  color: #fff;
+  text-shadow: 1px 1px #05060c;
+}
+
+.screen,
+.lcd,
+.list,
+.info {
+  background: var(--lcd);
+  border: 1px solid;
+  border-color: #05060c var(--skin-light) var(--skin-light) #05060c;
+}
+
+.deck {
+  width: 526px;
+}
+
+.screen {
+  position: relative;
+  width: 514px;
+  height: 514px;
+  background: #000;
+}
+
+.screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 512px;
+  height: 512px;
+  border: 0;
+}
+
+.bigplay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgb(5 6 12 / 45%);
+  border: 0;
+  cursor: pointer;
+}
+
+.bigplay svg {
+  width: 96px;
+  height: 96px;
+  fill: #fff;
+  filter: drop-shadow(6px 6px #05060c);
+}
+
+.bigplay:hover {
+  background: rgb(5 6 12 / 25%);
+}
+
+.bigplay:hover svg {
+  fill: #ffec27;
+}
+
+.screen.on .bigplay,
+.screen.on #still {
+  visibility: hidden;
+}
+
+.panel {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+
+.lcd {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  font-family: Silkscreen, var(--ui);
+  color: var(--green);
+}
+
+.time {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.now {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.now b,
+.now span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+.now span {
+  color: var(--green-dim);
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+}
+
+.transport > * {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(#c3c9dc, #8088a5);
+  border: 1px solid #05060c;
+  margin-left: -1px;
+  box-shadow: inset 1px 1px #eef1fb, inset -1px -1px #4b526c;
+  cursor: pointer;
+}
+
+.transport > :last-child {
+  margin-left: 6px;
+}
+
+.transport svg {
+  width: 16px;
+  height: 12px;
+  fill: #10121e;
+}
+
+.transport > :hover {
+  background: linear-gradient(#e2e6f3, #a0a8c4);
+}
+
+.transport > :active {
+  background: #7a829f;
+  box-shadow: inset 1px 1px #4b526c, inset -1px -1px #b8bfd6;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 312px;
+}
+
+.list {
+  list-style: none;
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+  color: var(--green-dim);
+  text-decoration: none;
+}
+
+.list b {
+  display: block;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.list a:hover b {
+  color: #ffec27;
+}
+
+.list a[aria-current] {
+  background: #1d2b83;
+  color: #b9c6ff;
+}
+
+.list a[aria-current] b {
+  color: #fff;
+}
+
+.side > :last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info {
+  flex: 1;
+  padding: 10px 12px;
+  color: #cfeed6;
+}
+
+.info dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-top: 10px;
+}
+
+.info dt {
+  min-width: 40px;
+  padding: 0 6px;
+  text-align: center;
+  color: #10121e;
+  background: linear-gradient(#c3c9dc, #9199b5);
+  border: 1px solid #05060c;
+  box-shadow: inset 1px 1px #eef1fb, inset -1px -1px #4b526c;
+}
+
+.credit,
+.escape {
+  margin-top: 8px;
+  color: #8fc79c;
+}
+
+.credit:empty {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .escape {
+    display: none;
+  }
+}
+
+footer {
+  margin-top: auto;
+  padding: 36px 0 32px;
+}
+
+footer a {
+  padding: 3px 8px;
+  color: #fff;
+  background: #7e2553;
+}
+
+footer a:hover {
+  background: #c4003b;
+}
+
+:focus-visible {
+  outline: 2px solid #ffec27;
+  outline-offset: 1px;
+}
+
+.list a:focus-visible,
+.bigplay:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Below this the playlist goes under the screen */
+@media (max-width: 890px) {
+  .player {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 526px;
+  }
+
+  .deck,
+  .side {
+    width: 100%;
+  }
+
+  .screen {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .screen img,
+  .screen iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sky .wave,
+  .sky .bubble {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 8px 8px 0;
+  }
+
+  .panel {
+    flex-direction: column;
+  }
+
+  .transport > * {
+    flex: 1;
+    height: 44px;
+  }
+}
