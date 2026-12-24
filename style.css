@@ -37,13 +37,43 @@ body {
   color: #dfe4f5;
 }
 
-/* Background: sprites and ground tiles from the BBBattle cartridge, at 3x and 4x */
+/* Backgrounds: each game has its own, made from its cartridge */
 
 .sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  image-rendering: pixelated;
+}
+
+/* The BBBattle one is made of separate sprites in index.html */
+body:not([data-game='balloon']) .sky > * {
+  display: none;
+}
+
+[data-game='castle'] {
+  background: #000;
+}
+
+[data-game='castle'] .sky {
+  background:
+    url(img/scene-castle.png) 0 100% / 2544px 1440px repeat-x,
+    url(img/brick.png) 0 100% / 24px 24px;
+}
+
+[data-game='paint'] .sky {
+  background: url(img/scene-paint.png) 50% 100% / 2304px 384px repeat-x;
+}
+
+[data-game='doom'] {
+  background: #1d2b53;
+}
+
+[data-game='doom'] .sky {
+  background:
+    url(img/scene-doom.png) 50% 50% / 3840px 1080px no-repeat,
+    linear-gradient(#1d2b53 50%, #7e2553 50%);
 }
 
 .sky img {

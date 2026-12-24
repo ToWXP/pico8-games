@@ -37,6 +37,7 @@ let clock = null
 
 function show(id) {
   current = id
+  document.body.dataset.game = id // picks the background in style.css
   const game = games[id]
   $('still').src = `img/${id}.png`
   $('eject').href = `${id}.html`
@@ -145,3 +146,8 @@ for (const a of links) {
 }
 
 show(current)
+
+// Fetch the other backgrounds early, so changing game doesn't flash.
+addEventListener('load', () => {
+  for (const name of ['castle', 'paint', 'doom']) new Image().src = `img/scene-${name}.png`
+})
